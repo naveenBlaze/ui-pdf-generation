@@ -1,0 +1,273 @@
+/* ---------- General Layout ---------- */
+.invoice-container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 20px auto;
+  max-width: 900px;
+  color: #333;
+}
+
+.print-surface {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.page {
+  position: relative;
+  padding: 20px 30px;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.toolbar button {
+  background: #007bff;
+  border: none;
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.toolbar button:hover {
+  background: #0056b3;
+}
+
+/* ---------- Watermark ---------- */
+.watermark {
+  position: absolute;
+  top: 40%;
+  left: 25%;
+  font-size: 70px;
+  color: rgba(200, 200, 200, 0.2);
+  transform: rotate(-25deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.header .logo {
+  flex: 0 0 150px;
+  max-height: 80px;
+  object-fit: contain;
+}
+.header .company-info {
+  margin-left: 20px;
+}
+.header .company-info h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #222;
+}
+.header .company-info p {
+  margin: 2px 0;
+  font-size: 13px;
+}
+
+/* ---------- Invoice Meta ---------- */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+.meta h2 {
+  margin-bottom: 10px;
+}
+.meta div {
+  flex: 1;
+}
+.meta div:first-child {
+  margin-right: 40px;
+}
+
+/* ---------- Items Table ---------- */
+.items {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.items th, .items td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+.items thead {
+  background: #f8f9fa;
+}
+.items th {
+  text-align: center;
+}
+.items tfoot td {
+  font-weight: bold;
+}
+.items tfoot tr.grand td {
+  background: #f1f1f1;
+  font-size: 15px;
+}
+
+/* ---------- Notes & Terms ---------- */
+.notes {
+  margin-top: 20px;
+}
+.notes h4 {
+  margin-bottom: 5px;
+  font-size: 15px;
+  text-decoration: underline;
+}
+.notes p, .notes li {
+  font-size: 13px;
+}
+
+/* ---------- Signature ---------- */
+.signature {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+.sign-box {
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  width: 200px;
+}
+.sign-line {
+  border-bottom: 1px dashed #555;
+  margin: 20px 0;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 30px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+}
+
+/* ---------- Print Rules ---------- */
+/* ---------- Print Styles ---------- */
+@media print {
+  /* General body adjustments */
+  body, .invoice-container, .print-surface, .page {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Hide toolbar/buttons */
+  .no-print, .toolbar {
+    display: none !important;
+  }
+
+  /* Watermark visibility */
+  .watermark {
+    color: rgba(200, 200, 200, 0.15) !important;
+    position: absolute;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px !important;
+  }
+  .header .company-info h1,
+  .header .company-info p {
+    color: #000 !important;
+  }
+
+  /* Invoice Meta */
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0 !important;
+  }
+
+  /* Items Table */
+  .items {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 12px !important;
+    margin: 15px 0 !important;
+  }
+  .items th, .items td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+  }
+  .items thead {
+    background: #f0f0f0 !important;
+  }
+  .items th {
+    text-align: center !important;
+  }
+  .items tfoot td {
+    font-weight: bold !important;
+  }
+  .items tfoot tr.grand td {
+    background: #e0e0e0 !important;
+    font-size: 13px !important;
+  }
+
+  /* Notes & Terms */
+  .notes h4 {
+    font-size: 14px !important;
+    text-decoration: underline !important;
+  }
+  .notes p, .notes li {
+    font-size: 12px !important;
+  }
+
+  /* Signature */
+  .signature {
+    margin-top: 30px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .sign-box {
+    text-align: center !important;
+    border-top: 1px solid #000 !important;
+    padding-top: 10px !important;
+    width: 200px !important;
+  }
+  .sign-line {
+    border-bottom: 1px dashed #000 !important;
+    margin: 20px 0 !important;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center !important;
+    font-size: 11px !important;
+    color: #000 !important;
+    margin-top: 20px !important;
+    border-top: 1px solid #000 !important;
+    padding-top: 10px !important;
+  }
+
+  /* Avoid page break inside critical sections */
+  .page, .header, .items, .notes, .signature {
+    page-break-inside: avoid !important;
+  }
+
+  /* Ensure color accuracy */
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
